@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c29"><meta name="description" content="Allenatore offline di Texas Hold'em con fiches virtuali.">
+<title>Texas Hold’em Coach PRO V2</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top"><div class="brand"><div class="brand-icon">♠</div><div><h1>Hold’em Coach <span>PRO V2</span></h1><p id="subtitle">Allenamento con fiches virtuali</p></div></div><button id="new" class="secondary">＋ Mano</button></header>
+<main>
+<nav class="nav" aria-label="Sezioni"><button data-tab="table" class="selected">Tavolo</button><button data-tab="analysis">Analisi</button><button data-tab="history">Storico</button><button data-tab="settings">Impostazioni</button></nav>
+<section id="tab-table">
+<div class="table-head"><div class="street" id="street"></div><div class="table-tools"><button id="unit" class="small secondary">BB</button><button id="undo" class="small secondary" title="Annulla ultima azione">↶ Annulla</button></div></div>
+<div class="felt">
+<div id="players" class="players"></div>
+<div class="table-center"><div class="pot-label">PIATTO</div><div id="pot" class="pot-value">0</div><div id="board" class="cards board"></div><div id="sidepots" class="muted"></div></div>
+</div>
+<div class="hero-strip"><div><div class="muted">LE TUE CARTE</div><div id="hero-cards" class="cards"></div></div><div class="hero-info"><div id="hero-pos"></div><strong id="hero-stack"></strong><p id="hero-state"></p></div></div>
+<div class="panel action-panel"><div class="section-head"><h2 id="action-title">Azioni</h2><span id="action-context" class="muted"></span></div><div id="actions"></div><div id="message" role="status"></div></div>
+<div id="quick-analysis" class="panel quick"></div>
+<details class="panel"><summary>Cronologia della mano</summary><div id="log" class="log"></div></details>
+</section>
+<section id="tab-analysis" hidden>
+<div class="panel"><div class="section-head"><h2>Equity e valore atteso</h2><button id="recalc" class="small secondary">Ricalcola</button></div><div id="analysis-status" role="status" class="muted"></div><div id="analysis-content"></div></div>
+<div class="panel"><div class="section-head"><h2>Range avversari</h2><select id="range-select" aria-label="Avversario"></select></div><div id="range-content"></div></div>
+<div class="panel" id="icm-panel" hidden><h2>ICM torneo</h2><p class="muted">Stima monetaria teorica degli stack iniziali, non applicata all’EV delle azioni.</p><div id="icm-content"></div></div>
+</section>
+<section id="tab-history" hidden><div class="panel"><div class="section-head"><h2>Sessioni e mani</h2><button id="export" class="small secondary">Esporta JSON</button></div><div id="statistics"></div><div id="history-list"></div><button id="clear-history" class="subtle">Cancella storico</button></div><div id="review" class="panel" hidden></div></section>
+<section id="tab-settings" hidden>
+<form id="settings-form" class="panel">
+<h2>Configura il tavolo</h2>
+<div class="fields"><label>Modalità<select id="mode"><option value="manual">Analisi manuale</option><option value="trainer">Allenamento bot</option></select></label><label>Formato<select id="format"><option value="cash">Cash game</option><option value="tournament">Torneo</option></select></label><label>Giocatori<select id="n"></select></label><label>Posizione Hero<select id="hero"></select></label><label>Small blind<input id="sb" type="number" min="1" value="10" required></label><label>Big blind<input id="bb" type="number" min="2" value="20" required></label><label>Ante per giocatore<input id="ante" type="number" min="0" value="0" required></label><label>Stack predefinito<input id="default-stack" type="number" min="1" value="2000" required></label></div>
+<div id="cash-fields" class="fields"><label>Rake (%)<input id="rake" type="number" min="0" max="25" step=".1" value="0"></label><label>Rake cap (fiches)<input id="rake-cap" type="number" min="0" value="0"></label></div>
+<div id="tournament-fields" hidden><label>Premi ICM (separati da virgola)<input id="payouts" placeholder="50,30,20" value="50,30,20"></label><p class="muted">Il torneo simula singole mani con ante; non è un torneo multimanuale completo.</p></div>
+<div class="section-head"><h3>Stack e profili individuali</h3><button type="button" class="small secondary" id="apply-stacks">Applica stack</button></div><div id="seat-config"></div>
+<h3>Motore probabilistico</h3><div class="fields"><label>Simulazioni<select id="iterations"><option value="5000">5.000 · rapido</option><option value="25000" selected>25.000 · standard</option><option value="100000">100.000 · approfondito</option></select></label><label>Range<select id="range-mode"><option value="dynamic">Dinamici</option><option value="uniform">Uniformi</option></select></label><label>Seed (ripetibilità)<input id="seed" type="number" min="0" max="4294967295" value="42"></label></div>
+<label class="checkbox"><input type="checkbox" id="hide-coach" checked> Nascondi suggerimenti durante allenamento</label>
+<button type="submit" class="primary wide">Inizia nuova mano</button><p class="muted">Una nuova mano sostituisce quella in corso. Impostazioni e storico rimangono sul dispositivo.</p></form>
+<div class="panel"><h2>Offline e installazione</h2><p id="offline-state" class="muted">Inizializzazione…</p><button id="install" hidden class="primary">Installa app</button><p class="muted">Su iOS: Safari → Condividi → Aggiungi alla schermata Home. Solo fiches virtuali, nessuna connessione a siti di gioco.</p></div>
+</section>
+</main>
+<dialog id="picker"><div class="section-head"><h2 id="picker-title">Scegli carta</h2><button id="close-picker" class="secondary">Chiudi</button></div><p id="picker-help" class="muted"></p><div id="selection" class="cards"></div><div id="deck-grid" class="deck-grid"></div><div class="dialog-actions"><button id="clear-picker" class="secondary">Svuota</button><button id="confirm-picker" class="primary">Conferma</button></div></dialog>
+<dialog id="player-dialog"><div class="section-head"><h2 id="player-title">Giocatore</h2><button id="close-player" class="secondary">Chiudi</button></div><div id="player-info"></div><button id="known-cards" class="primary wide">Imposta carte note</button></dialog>
+<footer>Simulatore didattico · nessun denaro reale · stime, non garanzie</footer>
+<script type="module" src="./app.js"></script>
+</body></html>

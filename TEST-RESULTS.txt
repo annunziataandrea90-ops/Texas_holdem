@@ -1,0 +1,32 @@
+
+> texas-holdem-coach-pro-v2@2.0.0 test
+> node --test tests/*.test.js
+
+✔ 9 categorie in ordine corretto (1.83359ms)
+✔ wheel, kicker, doppio tris e tre coppie (0.28032ms)
+✔ evaluatore 7 carte = migliore tra tutte le 21 combinazioni a 5, 4000 mani (77.50457ms)
+✔ carte duplicate respinte (1.578979ms)
+✔ ordine 6-max e heads-up, check illegale e min raise (0.777306ms)
+✔ rilancio corto non riapre, più short all-in cumulativi possono riaprire (0.884517ms)
+✔ BB corto, giocatore unico con stack non scommette in piatto secco (0.239098ms)
+✔ side pot, fold e odd chip corretti con conservazione totale (1.702133ms)
+✔ puntata non chiamata rimborsata, nessuna doppia attribuzione (0.216144ms)
+✔ rake con cap, no flop no drop (0.372278ms)
+✔ split multiway su royal flush board = 1/4 equity (48.045503ms)
+✔ river HU enumerazione esatta e seed riproducibile (17.242804ms)
+✔ range normalizzato e blocker eliminati (6.745779ms)
+✔ board analysis: 9 carte nominali colore (0.338137ms)
+✔ ICM simmetrico e somma premi (0.436215ms)
+✔ training 150 mani random: terminano e fiches si conservano (21.80051ms)
+✔ pot odds non includono il side pot oltre lo stack Hero (5.844617ms)
+✔ conteggio esaustivo di tutte le 2.598.960 mani a cinque carte (654.531343ms)
+✔ worker emette stima progressiva e finale con identificativo corretto (252.941787ms)
+✔ PWA: manifest, icone, tutti gli asset precache e percorsi relativi (1.581232ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 810.413867
